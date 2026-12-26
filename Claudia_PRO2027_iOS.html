@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>CLAUDIA PRO2027</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#060a17;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:0;padding:8px;user-select:none}
+.card{background:#0b1126;border:2px solid #d4af37;border-radius:14px;padding:10px;margin-bottom:8px}
+.hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.title{color:#f5d061;font-family:Georgia,serif;font-weight:bold;font-size:16px}
+.verse{color:#f5d061;font-family:Georgia,serif;font-style:italic;font-size:11px;text-align:center;margin:6px 0;background:#070c1c;padding:5px;border-radius:8px;border:1px solid #b8860b}
+.tuner{background:#070c1c;border:1px solid #b8860b;border-radius:8px;padding:4px 8px;font-family:monospace;font-size:12px;color:#55efc4;font-weight:bold}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:6px}
+button,select,input{background:#131c3d;color:#fff;border:1px solid #b8860b;border-radius:10px;padding:9px 11px;font-size:13px;font-weight:bold}
+.btn-start{background:#00b894;color:#060a17;border:none;font-size:15px;padding:10px 18px}
+.btn-stop{background:#d63031;color:#fff}
+.vu-wrap{display:flex;gap:3px;height:18px;background:#050814;padding:3px;border-radius:8px;border:1px solid #b8860b;margin:6px 0}
+.led{flex:1;border-radius:2px;background:#111936}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctrl{background:#070c1c;border:1px solid #b8860b;border-radius:10px;padding:8px}
+.ctrl label{display:flex;justify-content:space-between;font-size:11px;color:#38bdf8;font-weight:bold;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:#f5d061;margin:0}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hdr">
+    <div class="title">CLAUDIA PRO2027 • INCHINARE</div>
+    <div class="tuner" id="tunerBox">NOTA: --- | ---</div>
+  </div>
+  <div class="verse">"Psalmul 149:1 - Cantati Domnului o cantare noua, cantati laudele Lui!"</div>
+  <div class="row">
+    <button id="startBtn" class="btn-start" onclick="toggleAudio()">START STUDIO</button>
+    <button id="fbBtn" style="background:#00b894;color:#060a17" onclick="toggleFB()">ANTI-FB: ON</button>
+    <button id="liveBtn" style="background:#b8860b" onclick="toggleLive()">LIVE</button>
+    <button id="tapBtn" style="background:#6c5ce7" onclick="tapBpm()">TAP BPM</button>
+  </div>
+  <div class="row">
+    <select id="presetSel" style="width:100%" onchange="applyPreset(this.value)"></select>
+  </div>
+  <div class="vu-wrap" id="vuBar"></div>
+  <div class="row">
+    <input type="file" id="trackFile" accept="audio/*" style="width:155px" onchange="loadTrack(this)">
+    <button onclick="togglePlay()" id="playBtn" style="background:#00b894;color:#060a17">PLAY</button>
+    <input type="text" id="ytQ" placeholder="Cauta YouTube..." style="width:120px">
+    <button onclick="openYT()" style="background:#ff0000">YT</button>
+  </div>
+</div>
+<div class="grid" id="controls"></div>
+<audio id="player" playsinline></audio>
